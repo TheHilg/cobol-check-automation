@@ -9,7 +9,7 @@ export PATH=$PATH:/usr/lpp/zowe/cli/node/bin
 java -version
 
 # Set ZOWE_USERNAME
-ZOWE_USERNAME="${{ secrets.ZOWE_USERNAME }}"
+ZOWE_USERNAME="Z89494"
 
 # Clone cobol-check if the directory does not already exist
 if [ ! -d "cobolcheck" ]; then

@@ -21,7 +21,7 @@ jobs:
         ZOWE_PASSWORD: ${{ secrets.ZOWE_PASSWORD }}
       run:
       # Here we will add our commands to run cobolcheck
-      # echo "Running COBOL CHECK"
+      echo "Running COBOL CHECK"
       # Add auction cobolcheck commands here
       
   

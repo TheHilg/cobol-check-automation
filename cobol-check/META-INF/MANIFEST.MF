@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Main-Class: org.openmainframeproject.cobolcheck.Main
+Implementation-Title: Gradle Quickstart
+Implementation-Version: 0.2.19
+

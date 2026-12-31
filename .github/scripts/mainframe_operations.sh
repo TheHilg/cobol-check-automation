@@ -11,14 +11,6 @@ java -version
 # Set ZOWE_USERNAME
 ZOWE_USERNAME="Z89494"
 
-# Clone cobol-check if the directory does not already exist
-if [ ! -d "cobolcheck" ]; then
-  echo "Cloning cobol-check..."
-  git clone https://github.com/openmainframeproject/cobol-check.git cobolcheck
-  # Optional: build if the cloned repo does not already contain a ready bin/*.jar
-  # cd cobolcheck && ./gradlew build && cd ..
-fi
-
 # Change to the cobolcheck directory
 cd cobolcheck
 echo "Changed to $(pwd)"

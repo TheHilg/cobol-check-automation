@@ -12,8 +12,8 @@ else
   echo "Directory already exists."
 fi
 
-# Upload files (single command — options must stay on the same logical line)
-zowe zos-files upload dir-to-uss "./cobol-check" "/z/$LOWERCASE_USERNAME/cobolcheck" \
+# Upload files (source is now the renamed folder)
+zowe zos-files upload dir-to-uss "./cobolcheck" "/z/$LOWERCASE_USERNAME/cobolcheck" \
   --recursive \
   --binary-files "cobol-check-0.2.19.jar"
 

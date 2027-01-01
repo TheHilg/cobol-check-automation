@@ -1,3 +1,4 @@
+bash
 #!/bin/bash
 # mainframe_operations.sh
 
@@ -17,22 +18,13 @@ cd "/z/$LOWERCASE_USERNAME/cobolcheck" || exit 1
 echo "Changed to $(pwd)"
 ls -al
 
-# Make cobolcheck executable
-chmod +x cobolcheck
-echo "Made cobolcheck executable"
-
-# Make script in scripts directory executable
-cd scripts
-chmod +x linux_gnucobol_run_tests
-echo "Made linux_gnucobol_run_tests executable"
-cd ..
-
 # Function to run cobolcheck and copy files
 run_cobolcheck() {
   program=$1
   echo "Running cobolcheck for $program"
-  # Run cobolcheck, but don't exit if it fails
-  ./cobolcheck -p "$program"
+
+  # Run cobolcheck via Java JAR in bin/
+  java -jar bin/cobol-check-0.2.19.jar -p "$program"
   echo "Cobolcheck execution completed for $program (exceptions may have occurred)"
 
   # Check if CC##99.CBL was created
@@ -47,8 +39,6 @@ run_cobolcheck() {
   fi
 
   # Copy the JCL file if it exists
-  # Note: .JCL files currently live in the repo root, not inside cobolcheck.
-  # You may need to move them into the cobolcheck folder or adjust this path.
   if [ -f "${program}.JCL" ]; then
     if cp "${program}.JCL" "//'${ZOWE_USERNAME}.JCL($program)'"; then
       echo "Copied ${program}.JCL to ${ZOWE_USERNAME}.JCL($program)"

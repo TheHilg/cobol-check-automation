@@ -1,5 +1,6 @@
 #!/bin/bash
 # mainframe_operations.sh
+
 # Set up environment
 export PATH=$PATH:/usr/lpp/java/J8.0_64/bin
 export JAVA_HOME=/usr/lpp/java/J8.0_64
@@ -8,11 +9,11 @@ export PATH=$PATH:/usr/lpp/zowe/cli/node/bin
 # Check Java availability
 java -version
 
-# Set ZOWE_USERNAME
-ZOWE_USERNAME="Z89494"
+# Use the username from the environment (passed by the workflow)
+LOWERCASE_USERNAME=$(echo "$ZOWE_USERNAME" | tr '[:upper:]' '[:lower:]')
 
-# Change to the cobolcheck directory
-cd cobolcheck
+# Change to the absolute path where the files were uploaded
+cd "/z/$LOWERCASE_USERNAME/cobolcheck" || exit 1
 echo "Changed to $(pwd)"
 ls -al
 
@@ -46,6 +47,8 @@ run_cobolcheck() {
   fi
 
   # Copy the JCL file if it exists
+  # Note: .JCL files currently live in the repo root, not inside cobolcheck.
+  # You may need to move them into the cobolcheck folder or adjust this path.
   if [ -f "${program}.JCL" ]; then
     if cp "${program}.JCL" "//'${ZOWE_USERNAME}.JCL($program)'"; then
       echo "Copied ${program}.JCL to ${ZOWE_USERNAME}.JCL($program)"
